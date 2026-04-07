@@ -312,7 +312,7 @@ export default function Home() {
                 <div className="text-5xl font-bold mb-1">14,50€</div>
                 <div className="text-red-200 text-sm mb-5">per henkilö</div>
                 <div className="border-t border-red-600 pt-4 space-y-2">
-                  {["Rajaton sushi-buffet", "Lämpimät wok-ruoat", "Jälkiruoka"].map((item) => (
+                  {["Rajaton sushi-buffet", "Lämpimät wok-ruoat", "Jälkiruoka", "Juomat sisältyvät"].map((item) => (
                     <div key={item} className="flex items-center gap-2 text-sm">
                       <CheckCircle size={14} className="text-red-300 flex-shrink-0" />
                       <span>{item}</span>
@@ -332,7 +332,7 @@ export default function Home() {
                 <div className="text-5xl font-bold mb-1">16,90€</div>
                 <div className="text-stone-400 text-sm mb-5">per henkilö</div>
                 <div className="border-t border-stone-700 pt-4 space-y-2">
-                  {["Rajaton sushi-buffet", "Lämpimät wok-ruoat", "Jälkiruoka"].map((item) => (
+                  {["Rajaton sushi-buffet", "Lämpimät wok-ruoat", "Jälkiruoka", "Juomat sisältyvät"].map((item) => (
                     <div key={item} className="flex items-center gap-2 text-sm">
                       <CheckCircle size={14} className="text-red-400 flex-shrink-0" />
                       <span>{item}</span>
@@ -399,7 +399,7 @@ export default function Home() {
 
           <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
             className="text-center text-stone-400 text-sm">
-            Juomat erikseen. Hinnat sisältävät ALV.
+            Juomat sisältyvät hintaan. Hinnat sisältävät ALV.
           </motion.p>
         </div>
       </section>
