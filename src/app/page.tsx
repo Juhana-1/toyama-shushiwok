@@ -33,16 +33,54 @@ const reviews = [
 ];
 
 const menuItems = [
-  { category: "Sushi", items: ["Lohisushi", "Katkarapusushi", "California rolls", "Dragon rolls", "Nigiri-valikoima", "Maki-rullat"] },
-  { category: "Lämpimät ruoat", items: ["Wok-kasvikset", "Teriyaki-kana", "Friteerattu kala", "Nuudelit", "Riisi", "Kevätrullat"] },
-  { category: "Lisäkkeet & Kastikkeet", items: ["Soijakastike", "Wasabi", "Inkivääri", "Miso-keitto", "Salaatit"] },
-  { category: "Jälkiruoka", items: ["Kakkuvalikoima", "Hedelmät"] },
+  { category: "Sushi", emoji: "🍣", items: ["Lohisushi", "Katkarapusushi", "California rolls", "Dragon rolls", "Nigiri-valikoima", "Maki-rullat"] },
+  { category: "Lämpimät ruoat", emoji: "🥘", items: ["Wok-kasvikset", "Teriyaki-kana", "Friteerattu kala", "Nuudelit", "Riisi", "Kevätrullat"] },
+  { category: "Lisäkkeet & Kastikkeet", emoji: "🥢", items: ["Soijakastike", "Wasabi", "Inkivääri", "Miso-keitto", "Salaatit"] },
+  { category: "Jälkiruoka", emoji: "🍡", items: ["Kakkuvalikoima", "Hedelmät"] },
 ];
+
+const hours = [
+  { day: "Maanantai", time: "10:30–20:00" },
+  { day: "Tiistai", time: "10:30–20:00" },
+  { day: "Keskiviikko", time: "10:30–20:00" },
+  { day: "Torstai", time: "10:30–20:00" },
+  { day: "Perjantai", time: "10:30–20:00" },
+  { day: "Lauantai", time: "11:00–20:00" },
+  { day: "Sunnuntai", time: "12:00–19:00" },
+];
+
+// Wave SVG divider
+function WaveDivider({ flip = false, fromColor = "#f5f5f4", toColor = "#ffffff" }) {
+  return (
+    <div className={`w-full overflow-hidden leading-none ${flip ? "rotate-180" : ""}`} style={{ background: toColor }}>
+      <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" className="w-full h-12" style={{ display: "block" }}>
+        <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill={fromColor} />
+      </svg>
+    </div>
+  );
+}
+
+// Decorative cherry blossom / Asian pattern background
+function AsianPattern({ opacity = 0.05 }: { opacity?: number }) {
+  return (
+    <div
+      className="absolute inset-0 pointer-events-none"
+      style={{
+        opacity,
+        backgroundImage: `url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23cc2200' fill-opacity='1'%3E%3Ccircle cx='40' cy='8' r='3'/%3E%3Ccircle cx='40' cy='72' r='3'/%3E%3Ccircle cx='8' cy='40' r='3'/%3E%3Ccircle cx='72' cy='40' r='3'/%3E%3Ccircle cx='17' cy='17' r='2'/%3E%3Ccircle cx='63' cy='17' r='2'/%3E%3Ccircle cx='17' cy='63' r='2'/%3E%3Ccircle cx='63' cy='63' r='2'/%3E%3Cpath d='M40 20 Q44 28 40 36 Q36 28 40 20Z' /%3E%3Cpath d='M40 44 Q44 52 40 60 Q36 52 40 44Z' /%3E%3Cpath d='M20 40 Q28 44 36 40 Q28 36 20 40Z' /%3E%3Cpath d='M44 40 Q52 44 60 40 Q52 36 44 40Z' /%3E%3C/g%3E%3C/svg%3E")`,
+        backgroundSize: "80px 80px",
+      }}
+    />
+  );
+}
 
 export default function Home() {
   const [navOpen, setNavOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeReview, setActiveReview] = useState(0);
+
+  const today = new Date().getDay(); // 0=Sun, 1=Mon, ...
+  const todayIndex = today === 0 ? 6 : today - 1; // map to our array (Mon=0 ... Sun=6)
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -68,57 +106,40 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white font-sans">
       {/* Navigation */}
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "bg-white/95 backdrop-blur-sm shadow-md" : "bg-transparent"
-        }`}
-      >
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-white/95 backdrop-blur-sm shadow-md" : "bg-transparent"}`}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            <a href="#" className={`text-xl font-bold tracking-tight transition-colors ${scrolled ? "text-stone-800" : "text-white"}`}>
-              Toyama <span className="text-red-500">Sushi & Wok</span>
+            <a href="#" className={`flex items-center gap-2 font-bold tracking-tight transition-colors ${scrolled ? "text-stone-800" : "text-white"}`}>
+              <span className="text-xl">🍱</span>
+              <span className="text-lg">Toyama <span className="text-red-500">Sushi & Wok</span></span>
             </a>
-            {/* Desktop nav */}
             <div className="hidden md:flex items-center gap-8">
               {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className={`text-sm font-medium transition-colors hover:text-red-500 ${scrolled ? "text-stone-700" : "text-white/90"}`}
-                >
+                <a key={link.href} href={link.href} className={`text-sm font-medium transition-colors hover:text-red-500 ${scrolled ? "text-stone-700" : "text-white/90"}`}>
                   {link.label}
                 </a>
               ))}
+              <a href="tel:0449893215" className={`flex items-center gap-1.5 text-sm font-semibold transition-colors hover:text-red-400 ${scrolled ? "text-red-600" : "text-red-300"}`}>
+                <Phone size={14} /> 044 989 3215
+              </a>
             </div>
-            {/* Mobile menu button */}
-            <button
-              className={`md:hidden p-2 rounded-lg transition-colors ${scrolled ? "text-stone-800 hover:bg-stone-100" : "text-white hover:bg-white/10"}`}
-              onClick={() => setNavOpen(!navOpen)}
-            >
+            <button className={`md:hidden p-2 rounded-lg transition-colors ${scrolled ? "text-stone-800 hover:bg-stone-100" : "text-white hover:bg-white/10"}`} onClick={() => setNavOpen(!navOpen)}>
               {navOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
-        {/* Mobile menu */}
         <AnimatePresence>
           {navOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-white border-t border-stone-100"
-            >
+            <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="md:hidden bg-white border-t border-stone-100">
               <div className="px-4 py-4 flex flex-col gap-3">
                 {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setNavOpen(false)}
-                    className="text-stone-700 font-medium py-2 border-b border-stone-50 hover:text-red-500 transition-colors"
-                  >
+                  <a key={link.href} href={link.href} onClick={() => setNavOpen(false)} className="text-stone-700 font-medium py-2 border-b border-stone-50 hover:text-red-500 transition-colors">
                     {link.label}
                   </a>
                 ))}
+                <a href="tel:0449893215" className="flex items-center gap-2 text-red-600 font-semibold py-2">
+                  <Phone size={15} /> 044 989 3215
+                </a>
               </div>
             </motion.div>
           )}
@@ -127,86 +148,74 @@ export default function Home() {
 
       {/* Hero */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-stone-900 via-stone-800 to-red-950" />
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }}
-        />
+        {/* Deep red/black gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-stone-950 via-red-950 to-stone-900" />
+        {/* Asian pattern overlay */}
+        <AsianPattern opacity={0.08} />
+        {/* Decorative circles */}
+        <div className="absolute top-20 right-10 w-64 h-64 rounded-full bg-red-600/10 blur-3xl" />
+        <div className="absolute bottom-20 left-10 w-80 h-80 rounded-full bg-red-800/15 blur-3xl" />
+        {/* Floating kanji-style decorative text */}
+        <div className="absolute left-6 top-1/3 text-8xl font-bold text-white/5 select-none hidden lg:block" style={{ writingMode: "vertical-rl" }}>寿司</div>
+        <div className="absolute right-6 top-1/4 text-8xl font-bold text-white/5 select-none hidden lg:block" style={{ writingMode: "vertical-rl" }}>炒鍋</div>
+
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="text-red-400 text-sm font-semibold tracking-widest uppercase mb-4">
-              Iin uusi aasialainen ravintola
-            </p>
-            <h1 className="text-5xl sm:text-7xl font-bold text-white mb-6 leading-tight">
-              Toyama Sushi & Wok
-            </h1>
-            <p className="text-xl sm:text-2xl text-stone-300 mb-8 max-w-2xl mx-auto leading-relaxed">
-              Tuoretta sushia, monipuolisia aasialaisia makuja ja lämmin palvelu — kaikki yhdessä buffetissa.
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+            {/* Red lantern row */}
+            <div className="flex justify-center gap-6 mb-8">
+              {["🏮", "🌸", "🏮"].map((e, i) => (
+                <motion.span key={i} className="text-2xl" animate={{ y: [0, -5, 0] }} transition={{ duration: 3, repeat: Infinity, delay: i * 0.4 }}>
+                  {e}
+                </motion.span>
+              ))}
+            </div>
+            <p className="text-red-400 text-sm font-semibold tracking-widest uppercase mb-4">Iin uusi aasialainen ravintola</p>
+            <h1 className="text-5xl sm:text-7xl font-bold text-white mb-3 leading-tight">Toyama</h1>
+            <h2 className="text-2xl sm:text-4xl font-light text-red-300 mb-8 tracking-widest">Sushi & Wok</h2>
+            <p className="text-xl text-stone-300 mb-10 max-w-xl mx-auto leading-relaxed">
+              Tuoretta sushia ja monipuolisia wok-herkkuja — aasialaiset maut sydämessä Iitä.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href="#menu"
-                className="bg-red-600 hover:bg-red-700 text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-200 hover:scale-105 shadow-lg"
-              >
-                Katso menu
+              <a href="#menu" className="bg-red-600 hover:bg-red-700 text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-200 hover:scale-105 shadow-lg">
+                🍣 Katso menu
               </a>
-              <a
-                href="#yhteystiedot"
-                className="border border-white/30 hover:border-white/60 text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-200 hover:bg-white/10"
-              >
-                Yhteystiedot
+              <a href="tel:0449893215" className="border border-white/30 hover:border-red-400 text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-200 hover:bg-red-900/30 flex items-center gap-2">
+                <Phone size={16} /> 044 989 3215
               </a>
             </div>
           </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-16 grid grid-cols-3 gap-6 max-w-lg mx-auto"
-          >
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }} className="mt-16 grid grid-cols-3 gap-6 max-w-md mx-auto">
             {[
-              { value: "5★", label: "Arvostelut" },
-              { value: "10–15€", label: "Per henkilö" },
+              { value: "5★", label: "Google-arvostelut" },
+              { value: "~12€", label: "Per henkilö" },
               { value: "GF", label: "Vaihtoehdot merkitty" },
             ].map((stat) => (
-              <div key={stat.label} className="text-center">
+              <div key={stat.label} className="text-center border border-white/10 rounded-xl py-4 px-2 bg-white/5 backdrop-blur-sm">
                 <div className="text-2xl font-bold text-white">{stat.value}</div>
                 <div className="text-xs text-stone-400 mt-1">{stat.label}</div>
               </div>
             ))}
           </motion.div>
         </div>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40"
-        >
+        <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 2 }} className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/30">
           <ChevronDown size={28} />
         </motion.div>
       </section>
 
+      <WaveDivider fromColor="#1c0a09" toColor="#ffffff" />
+
       {/* About */}
-      <section id="meista" className="py-24 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="meista" className="py-20 bg-white relative overflow-hidden">
+        <AsianPattern opacity={0.025} />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid md:grid-cols-2 gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-            >
+            <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
               <p className="text-red-500 text-sm font-semibold tracking-widest uppercase mb-3">Meistä</p>
               <h2 className="text-4xl font-bold text-stone-800 mb-6 leading-tight">
                 Aasian maut<br />sydämessä Iitä
               </h2>
               <p className="text-stone-600 text-lg leading-relaxed mb-6">
-                Tervetuloa Toyama Sushi & Wok -ravintolaan! Löydät meidät Kärkkäisen vierestä. Buffetissamme on laaja valikoima tuoretta sushia ja lämpimiä aasialaisia ruokia.
+                Tervetuloa Toyama Sushi & Wok -ravintolaan! Löydät meidät Kärkkäisen vierestä. Buffetissamme on laaja valikoima tuoretta sushia ja lämpimiä wok-ruokia.
               </p>
               <p className="text-stone-600 leading-relaxed mb-8">
                 Panostamme tuoreuteen, monipuolisuuteen ja ystävälliseen palveluun. Gluteenittomat vaihtoehdot on merkitty selkeästi, jotta kaikki voivat nauttia aterialla huoletta.
@@ -225,23 +234,14 @@ export default function Home() {
                 ))}
               </div>
             </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="grid grid-cols-2 gap-4"
-            >
+            <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="grid grid-cols-2 gap-4">
               {[
                 { emoji: "🍣", label: "Sushi", desc: "Tuoretta ja maukasta" },
-                { emoji: "🥘", label: "Lämpimät", desc: "Monipuolinen valikoima" },
+                { emoji: "🥢", label: "Wok", desc: "Räiskyvät maut" },
                 { emoji: "🌾", label: "Gluteeniton", desc: "Merkitty selkeästi" },
-                { emoji: "💰", label: "Edullinen", desc: "10–15 € / henkilö" },
+                { emoji: "🏮", label: "Tunnelma", desc: "Aasialainen fiilis" },
               ].map((card) => (
-                <div
-                  key={card.label}
-                  className="bg-stone-50 rounded-2xl p-6 text-center hover:bg-red-50 transition-colors"
-                >
+                <div key={card.label} className="bg-stone-50 border border-stone-100 rounded-2xl p-6 text-center hover:bg-red-50 hover:border-red-100 transition-all">
                   <div className="text-4xl mb-3">{card.emoji}</div>
                   <div className="font-semibold text-stone-800 mb-1">{card.label}</div>
                   <div className="text-sm text-stone-500">{card.desc}</div>
@@ -252,34 +252,25 @@ export default function Home() {
         </div>
       </section>
 
+      <WaveDivider fromColor="#ffffff" toColor="#f5f5f4" flip />
+
       {/* Menu */}
-      <section id="menu" className="py-24 bg-stone-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+      <section id="menu" className="py-20 bg-stone-50 relative overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
+            <div className="flex justify-center gap-3 text-2xl mb-4">🍱🍜🍣</div>
             <p className="text-red-500 text-sm font-semibold tracking-widest uppercase mb-3">Buffet</p>
             <h2 className="text-4xl font-bold text-stone-800 mb-4">Mitä löydät buffetista</h2>
-            <p className="text-stone-500 text-lg max-w-xl mx-auto">
-              Laaja valikoima aasialaisia herkkuja — jokaiselle jotain.
-            </p>
+            <p className="text-stone-500 text-lg max-w-xl mx-auto">Laaja valikoima aasialaisia herkkuja — jokaiselle jotain.</p>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {menuItems.map((section, i) => (
-              <motion.div
-                key={section.category}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow"
-              >
-                <h3 className="font-bold text-stone-800 text-lg mb-4 pb-3 border-b border-stone-100">
-                  {section.category}
-                </h3>
+              <motion.div key={section.category} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+                className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all border border-stone-100 hover:border-red-100">
+                <div className="flex items-center gap-2 mb-4 pb-3 border-b border-stone-100">
+                  <span className="text-2xl">{section.emoji}</span>
+                  <h3 className="font-bold text-stone-800">{section.category}</h3>
+                </div>
                 <ul className="space-y-2">
                   {section.items.map((item) => (
                     <li key={item} className="text-stone-600 text-sm flex items-center gap-2">
@@ -291,121 +282,87 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="mt-8 flex items-center justify-center gap-2 text-stone-500 text-sm"
-          >
+          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="mt-8 flex items-center justify-center gap-2 text-stone-500 text-sm">
             <Wheat size={15} className="text-amber-500" />
             <span>Gluteenittomat vaihtoehdot merkitty selkeästi</span>
           </motion.div>
         </div>
       </section>
 
+      <WaveDivider fromColor="#f5f5f4" toColor="#ffffff" />
+
       {/* Pricing */}
-      <section id="hinnat" className="py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+      <section id="hinnat" className="py-20 bg-white relative overflow-hidden">
+        <AsianPattern opacity={0.025} />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <div className="text-3xl mb-4">💴</div>
             <p className="text-red-500 text-sm font-semibold tracking-widest uppercase mb-3">Hinnat</p>
-            <h2 className="text-4xl font-bold text-stone-800 mb-6">Reilu hinta, täysi buffet</h2>
-            <div className="bg-gradient-to-br from-red-600 to-red-800 rounded-3xl p-10 text-white shadow-xl max-w-sm mx-auto">
-              <div className="text-6xl font-bold mb-2">~12 €</div>
-              <div className="text-red-200 text-lg mb-6">per henkilö</div>
-              <div className="border-t border-red-500 pt-6 space-y-3 text-left">
-                {[
-                  "Rajaton sushi-buffet",
-                  "Lämpimät ruoat",
-                  "Jälkiruoka",
-                  "Juoma erikseen",
-                ].map((item) => (
-                  <div key={item} className="flex items-center gap-3 text-sm">
-                    <CheckCircle size={16} className="text-red-300 flex-shrink-0" />
-                    <span>{item}</span>
-                  </div>
-                ))}
+            <h2 className="text-4xl font-bold text-stone-800 mb-10">Reilu hinta, täysi buffet</h2>
+            <div className="bg-gradient-to-br from-red-700 via-red-600 to-red-800 rounded-3xl p-10 text-white shadow-2xl max-w-sm mx-auto relative overflow-hidden">
+              {/* Decorative circles */}
+              <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/5" />
+              <div className="absolute -bottom-8 -left-8 w-32 h-32 rounded-full bg-white/5" />
+              <div className="relative">
+                <div className="text-lg text-red-200 mb-1">Buffet hinta</div>
+                <div className="text-7xl font-bold mb-1">~12€</div>
+                <div className="text-red-200 text-lg mb-8">per henkilö</div>
+                <div className="border-t border-red-500 pt-6 space-y-3 text-left">
+                  {["Rajaton sushi-buffet", "Lämpimät wok-ruoat", "Jälkiruoka", "Juoma erikseen"].map((item) => (
+                    <div key={item} className="flex items-center gap-3 text-sm">
+                      <CheckCircle size={16} className="text-red-300 flex-shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-            <p className="mt-6 text-stone-500 text-sm">
-              Hinnat noin 10–15 € per henkilö. Tarkista ajankohtaiset hinnat ravintolasta.
-            </p>
+            <p className="mt-6 text-stone-500 text-sm">Hinnat noin 10–15 € per henkilö. Tarkista ajankohtaiset hinnat ravintolasta.</p>
           </motion.div>
         </div>
       </section>
 
       {/* Reviews */}
-      <section id="arvostelut" className="py-24 bg-stone-900 text-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+      <section id="arvostelut" className="py-20 bg-stone-950 text-white relative overflow-hidden">
+        <AsianPattern opacity={0.04} />
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-800 via-red-500 to-red-800" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
+            <div className="text-3xl mb-4">🌸</div>
             <p className="text-red-400 text-sm font-semibold tracking-widest uppercase mb-3">Arvostelut</p>
             <h2 className="text-4xl font-bold mb-4">Asiakkaat rakastivat meitä</h2>
-            <div className="flex items-center justify-center gap-1 mb-2">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={20} className="fill-yellow-400 text-yellow-400" />
-              ))}
+            <div className="flex items-center justify-center gap-1">
+              {[...Array(5)].map((_, i) => <Star key={i} size={20} className="fill-yellow-400 text-yellow-400" />)}
               <span className="ml-2 text-stone-400 text-sm">Google-arvostelut</span>
             </div>
           </motion.div>
 
-          {/* Featured review */}
           <div className="max-w-2xl mx-auto mb-12">
             <AnimatePresence mode="wait">
-              <motion.div
-                key={activeReview}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.4 }}
-                className="bg-stone-800 rounded-2xl p-8 text-center"
-              >
+              <motion.div key={activeReview} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4 }}
+                className="bg-stone-800/80 border border-stone-700 rounded-2xl p-8 text-center backdrop-blur-sm">
                 <div className="flex justify-center gap-1 mb-4">
-                  {[...Array(reviews[activeReview].rating)].map((_, i) => (
-                    <Star key={i} size={18} className="fill-yellow-400 text-yellow-400" />
-                  ))}
+                  {[...Array(reviews[activeReview].rating)].map((_, i) => <Star key={i} size={18} className="fill-yellow-400 text-yellow-400" />)}
                 </div>
-                <p className="text-stone-300 text-lg leading-relaxed mb-6 italic">
-                  &ldquo;{reviews[activeReview].text}&rdquo;
-                </p>
+                <p className="text-stone-300 text-lg leading-relaxed mb-6 italic">&ldquo;{reviews[activeReview].text}&rdquo;</p>
                 <div className="font-semibold text-white">{reviews[activeReview].name}</div>
               </motion.div>
             </AnimatePresence>
             <div className="flex justify-center gap-2 mt-4">
               {reviews.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setActiveReview(i)}
-                  className={`h-2 rounded-full transition-all ${i === activeReview ? "bg-red-500 w-6" : "bg-stone-600 w-2"}`}
-                />
+                <button key={i} onClick={() => setActiveReview(i)} className={`h-2 rounded-full transition-all ${i === activeReview ? "bg-red-500 w-6" : "bg-stone-600 w-2"}`} />
               ))}
             </div>
           </div>
 
-          {/* All reviews grid */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {reviews.map((review, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="bg-stone-800/60 rounded-xl p-5"
-              >
+              <motion.div key={i} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
+                className="bg-stone-800/50 border border-stone-700/50 rounded-xl p-5">
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-semibold text-sm">{review.name}</span>
                   <div className="flex gap-0.5">
-                    {[...Array(review.rating)].map((_, j) => (
-                      <Star key={j} size={12} className="fill-yellow-400 text-yellow-400" />
-                    ))}
+                    {[...Array(review.rating)].map((_, j) => <Star key={j} size={12} className="fill-yellow-400 text-yellow-400" />)}
                   </div>
                 </div>
                 <p className="text-stone-400 text-sm leading-relaxed">{review.text}</p>
@@ -415,74 +372,80 @@ export default function Home() {
         </div>
       </section>
 
+      <WaveDivider fromColor="#0c0a09" toColor="#ffffff" />
+
       {/* Contact */}
-      <section id="yhteystiedot" className="py-24 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+      <section id="yhteystiedot" className="py-20 bg-white relative overflow-hidden">
+        <AsianPattern opacity={0.025} />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
+            <div className="text-3xl mb-4">🏮</div>
             <p className="text-red-500 text-sm font-semibold tracking-widest uppercase mb-3">Yhteystiedot</p>
             <h2 className="text-4xl font-bold text-stone-800">Löydät meidät helposti</h2>
           </motion.div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: <MapPin size={24} />,
-                title: "Sijainti",
-                lines: ["Kärkkäisen vieressä", "Ii, Suomi"],
-              },
-              {
-                icon: <Clock size={24} />,
-                title: "Aukioloajat",
-                lines: ["Ma–Pe: 11:00–21:00", "La–Su: 12:00–21:00", "* Tarkista ajankohtaiset ajat"],
-              },
-              {
-                icon: <Phone size={24} />,
-                title: "Ota yhteyttä",
-                lines: ["Kysy pöytävarauksista", "tai muista tiedusteluista"],
-              },
-            ].map((card, i) => (
-              <motion.div
-                key={card.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="text-center bg-stone-50 rounded-2xl p-8 hover:bg-red-50 transition-colors"
-              >
-                <div className="inline-flex items-center justify-center w-12 h-12 bg-red-100 text-red-600 rounded-full mb-4">
-                  {card.icon}
-                </div>
-                <h3 className="font-bold text-stone-800 text-lg mb-3">{card.title}</h3>
-                {card.lines.map((line, j) => (
-                  <p
-                    key={j}
-                    className={
-                      line.startsWith("*")
-                        ? "text-stone-400 text-xs mt-2"
-                        : "text-stone-600"
-                    }
-                  >
-                    {line.startsWith("*") ? line.slice(2) : line}
-                  </p>
-                ))}
-              </motion.div>
-            ))}
+
+          <div className="grid md:grid-cols-3 gap-8 mb-10">
+            {/* Location */}
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0 }}
+              className="text-center bg-stone-50 border border-stone-100 rounded-2xl p-8 hover:border-red-200 hover:bg-red-50/40 transition-all">
+              <div className="inline-flex items-center justify-center w-12 h-12 bg-red-100 text-red-600 rounded-full mb-4">
+                <MapPin size={22} />
+              </div>
+              <h3 className="font-bold text-stone-800 text-lg mb-3">Sijainti</h3>
+              <p className="text-stone-700 font-medium">Kärkkäisen vieressä</p>
+              <p className="text-stone-600">Ii, Suomi</p>
+            </motion.div>
+
+            {/* Phone */}
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
+              className="text-center bg-stone-50 border border-stone-100 rounded-2xl p-8 hover:border-red-200 hover:bg-red-50/40 transition-all">
+              <div className="inline-flex items-center justify-center w-12 h-12 bg-red-100 text-red-600 rounded-full mb-4">
+                <Phone size={22} />
+              </div>
+              <h3 className="font-bold text-stone-800 text-lg mb-3">Puhelin</h3>
+              <a href="tel:0449893215" className="text-red-600 hover:text-red-700 font-bold text-xl transition-colors">
+                044 989 3215
+              </a>
+              <p className="text-stone-500 text-sm mt-2">Pöytävaraukset ja tiedustelut</p>
+            </motion.div>
+
+            {/* Hours summary */}
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
+              className="text-center bg-stone-50 border border-stone-100 rounded-2xl p-8 hover:border-red-200 hover:bg-red-50/40 transition-all">
+              <div className="inline-flex items-center justify-center w-12 h-12 bg-red-100 text-red-600 rounded-full mb-4">
+                <Clock size={22} />
+              </div>
+              <h3 className="font-bold text-stone-800 text-lg mb-3">Tänään auki</h3>
+              <div className="inline-flex items-center gap-2 bg-green-50 border border-green-200 rounded-full px-4 py-2">
+                <div className="w-2 h-2 rounded-full bg-green-500" />
+                <span className="text-green-700 font-semibold text-sm">{hours[todayIndex].time}</span>
+              </div>
+              <p className="text-stone-500 text-xs mt-3">Katso kaikki aukioloajat alta</p>
+            </motion.div>
           </div>
 
+          {/* Full hours table */}
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            className="bg-stone-50 border border-stone-100 rounded-2xl p-8 max-w-md mx-auto mb-10">
+            <h3 className="font-bold text-stone-800 text-lg mb-5 text-center flex items-center justify-center gap-2">
+              <Clock size={18} className="text-red-500" /> Aukioloajat
+            </h3>
+            <div className="space-y-2">
+              {hours.map((h, i) => (
+                <div key={h.day} className={`flex justify-between items-center py-2 px-3 rounded-lg text-sm ${i === todayIndex ? "bg-red-600 text-white font-semibold" : "text-stone-700"}`}>
+                  <span>{h.day}</span>
+                  <span className={i === todayIndex ? "text-white" : "text-stone-500"}>{h.time}</span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
           {/* Map placeholder */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="mt-10 rounded-2xl overflow-hidden bg-stone-100 h-64 flex items-center justify-center border border-stone-200"
-          >
+          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
+            className="rounded-2xl overflow-hidden bg-stone-100 h-56 flex items-center justify-center border border-stone-200">
             <div className="text-center text-stone-500">
               <MapPin size={32} className="mx-auto mb-3 text-red-400" />
-              <p className="font-medium">Kärkkäisen vieressä, Ii</p>
+              <p className="font-medium text-stone-700">Kärkkäisen vieressä, Ii</p>
               <p className="text-sm mt-1">Hae Googlesta: Toyama Sushi & Wok Ii</p>
             </div>
           </motion.div>
@@ -490,17 +453,22 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-stone-900 text-stone-400 py-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            <span className="text-white font-bold text-lg">Toyama</span>
-            <span className="text-red-500 font-bold text-lg"> Sushi & Wok</span>
+      <footer className="bg-stone-950 text-stone-400 py-10 relative overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-red-700 to-transparent" />
+        <AsianPattern opacity={0.04} />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <span className="text-xl">🍱</span>
+            <div>
+              <span className="text-white font-bold text-lg">Toyama</span>
+              <span className="text-red-500 font-bold text-lg"> Sushi & Wok</span>
+              <p className="text-stone-600 text-xs">Kärkkäisen vieressä, Ii</p>
+            </div>
           </div>
-          <p className="text-sm text-stone-500">© {new Date().getFullYear()} Toyama Sushi & Wok. Kaikki oikeudet pidätetään.</p>
-          <div className="flex items-center gap-2 text-sm">
-            <div className="w-2 h-2 rounded-full bg-green-500" />
-            <span>Auki tänään</span>
-          </div>
+          <p className="text-sm text-stone-600">© {new Date().getFullYear()} Toyama Sushi & Wok. Kaikki oikeudet pidätetään.</p>
+          <a href="tel:0449893215" className="flex items-center gap-2 text-stone-400 hover:text-red-400 transition-colors text-sm">
+            <Phone size={14} /> 044 989 3215
+          </a>
         </div>
       </footer>
     </div>
