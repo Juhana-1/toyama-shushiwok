@@ -187,7 +187,7 @@ export default function Home() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }} className="mt-16 grid grid-cols-3 gap-6 max-w-md mx-auto">
             {[
               { value: "5★", label: "Google-arvostelut" },
-              { value: "~12€", label: "Per henkilö" },
+              { value: "14,50€", label: "Ma–Pe buffet" },
               { value: "GF", label: "Vaihtoehdot merkitty" },
             ].map((stat) => (
               <div key={stat.label} className="text-center border border-white/10 rounded-xl py-4 px-2 bg-white/5 backdrop-blur-sm">
@@ -294,31 +294,113 @@ export default function Home() {
       {/* Pricing */}
       <section id="hinnat" className="py-20 bg-white relative overflow-hidden">
         <AsianPattern opacity={0.025} />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
             <div className="text-3xl mb-4">💴</div>
             <p className="text-red-500 text-sm font-semibold tracking-widest uppercase mb-3">Hinnat</p>
-            <h2 className="text-4xl font-bold text-stone-800 mb-10">Reilu hinta, täysi buffet</h2>
-            <div className="bg-gradient-to-br from-red-700 via-red-600 to-red-800 rounded-3xl p-10 text-white shadow-2xl max-w-sm mx-auto relative overflow-hidden">
-              {/* Decorative circles */}
-              <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/5" />
-              <div className="absolute -bottom-8 -left-8 w-32 h-32 rounded-full bg-white/5" />
+            <h2 className="text-4xl font-bold text-stone-800">Reilu hinta, täysi buffet</h2>
+          </motion.div>
+
+          {/* Main price cards */}
+          <div className="grid sm:grid-cols-3 gap-6 mb-8">
+            {/* Weekday */}
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0 }}
+              className="bg-gradient-to-br from-red-700 to-red-800 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
+              <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-white/5" />
               <div className="relative">
-                <div className="text-lg text-red-200 mb-1">Buffet hinta</div>
-                <div className="text-7xl font-bold mb-1">~12€</div>
-                <div className="text-red-200 text-lg mb-8">per henkilö</div>
-                <div className="border-t border-red-500 pt-6 space-y-3 text-left">
-                  {["Rajaton sushi-buffet", "Lämpimät wok-ruoat", "Jälkiruoka", "Juoma erikseen"].map((item) => (
-                    <div key={item} className="flex items-center gap-3 text-sm">
-                      <CheckCircle size={16} className="text-red-300 flex-shrink-0" />
+                <div className="text-sm text-red-200 font-medium mb-1 uppercase tracking-wider">Ma – Pe</div>
+                <div className="text-5xl font-bold mb-1">14,50€</div>
+                <div className="text-red-200 text-sm mb-5">per henkilö</div>
+                <div className="border-t border-red-600 pt-4 space-y-2">
+                  {["Rajaton sushi-buffet", "Lämpimät wok-ruoat", "Jälkiruoka"].map((item) => (
+                    <div key={item} className="flex items-center gap-2 text-sm">
+                      <CheckCircle size={14} className="text-red-300 flex-shrink-0" />
                       <span>{item}</span>
                     </div>
                   ))}
                 </div>
               </div>
-            </div>
-            <p className="mt-6 text-stone-500 text-sm">Hinnat noin 10–15 € per henkilö. Tarkista ajankohtaiset hinnat ravintolasta.</p>
-          </motion.div>
+            </motion.div>
+
+            {/* Weekend */}
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
+              className="bg-gradient-to-br from-stone-800 to-stone-900 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden border-2 border-red-500">
+              <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-white/5" />
+              <div className="absolute top-3 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">La & Su</div>
+              <div className="relative mt-2">
+                <div className="text-sm text-stone-400 font-medium mb-1 uppercase tracking-wider">La – Su</div>
+                <div className="text-5xl font-bold mb-1">16,90€</div>
+                <div className="text-stone-400 text-sm mb-5">per henkilö</div>
+                <div className="border-t border-stone-700 pt-4 space-y-2">
+                  {["Rajaton sushi-buffet", "Lämpimät wok-ruoat", "Jälkiruoka"].map((item) => (
+                    <div key={item} className="flex items-center gap-2 text-sm">
+                      <CheckCircle size={14} className="text-red-400 flex-shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Takeaway */}
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
+              className="bg-stone-50 border border-stone-200 rounded-3xl p-8 relative overflow-hidden">
+              <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-stone-100" />
+              <div className="relative">
+                <div className="text-sm text-stone-500 font-medium mb-1 uppercase tracking-wider">🥡 Take Away</div>
+                <div className="text-5xl font-bold text-stone-800 mb-1">13,00€</div>
+                <div className="text-stone-500 text-sm mb-5">per laatikko</div>
+                <div className="border-t border-stone-200 pt-4 space-y-2">
+                  {["Oma valinta buffetista", "Mukaan otettava", "Nopea palvelu"].map((item) => (
+                    <div key={item} className="flex items-center gap-2 text-sm text-stone-600">
+                      <CheckCircle size={14} className="text-red-500 flex-shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Secondary prices */}
+          <div className="grid sm:grid-cols-3 gap-4 mb-6">
+            {/* Sushi à la carte */}
+            <motion.div initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
+              className="bg-red-50 border border-red-100 rounded-2xl p-5 flex items-center gap-4">
+              <span className="text-3xl">🍣</span>
+              <div>
+                <div className="font-bold text-stone-800">Sushi à la carte</div>
+                <div className="text-2xl font-bold text-red-600">1,00 € <span className="text-base font-normal text-stone-500">/ kpl</span></div>
+              </div>
+            </motion.div>
+
+            {/* Children */}
+            <motion.div initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.15 }}
+              className="bg-amber-50 border border-amber-100 rounded-2xl p-5 flex items-center gap-4">
+              <span className="text-3xl">👦</span>
+              <div>
+                <div className="font-bold text-stone-800">Lapset (2–12 v.)</div>
+                <div className="text-2xl font-bold text-amber-600">2–12 € <span className="text-base font-normal text-stone-500">/ hlö</span></div>
+                <div className="text-xs text-stone-500 mt-0.5">Ikä = hinta euroissa</div>
+              </div>
+            </motion.div>
+
+            {/* Discount */}
+            <motion.div initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
+              className="bg-green-50 border border-green-100 rounded-2xl p-5 flex items-center gap-4">
+              <span className="text-3xl">🎖️</span>
+              <div>
+                <div className="font-bold text-stone-800">Alennus −10%</div>
+                <div className="text-sm text-stone-600 mt-1">Sotilaat · Eläkeläiset</div>
+                <div className="text-sm text-stone-600">Opiskelijat</div>
+              </div>
+            </motion.div>
+          </div>
+
+          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
+            className="text-center text-stone-400 text-sm">
+            Juomat erikseen. Hinnat sisältävät ALV.
+          </motion.p>
         </div>
       </section>
 
