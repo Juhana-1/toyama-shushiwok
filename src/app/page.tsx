@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { MapPin, Clock, Phone, Star, ChevronDown, Menu, X, Wheat, CheckCircle } from "lucide-react";
+import { MapPin, Clock, Phone, Star, ChevronDown, Menu, X, Wheat, CheckCircle, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const reviews = [
@@ -49,6 +49,40 @@ const hours = [
   { day: "Sunnuntai", time: "12:00–19:00" },
 ];
 
+// Food gallery images from Unsplash (free, no auth needed)
+const foodGallery = [
+  {
+    url: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&q=80",
+    label: "Sushi-valikoima",
+    desc: "Tuoretta nigiriä ja maki-rullia",
+  },
+  {
+    url: "https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=600&q=80",
+    label: "California Rolls",
+    desc: "Klassisia California rolleja",
+  },
+  {
+    url: "https://images.unsplash.com/photo-1563612116625-3012372fccce?w=600&q=80",
+    label: "Dragon Roll",
+    desc: "Täyteläinen dragon roll",
+  },
+  {
+    url: "https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&q=80",
+    label: "Sashimi",
+    desc: "Tuoretta lohisashimia",
+  },
+  {
+    url: "https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80",
+    label: "Wok-ruoat",
+    desc: "Aromaattiset wok-kasvikset",
+  },
+  {
+    url: "https://images.unsplash.com/photo-1555126634-323283e090fa?w=600&q=80",
+    label: "Ramen",
+    desc: "Lämmittävä ramen-keitto",
+  },
+];
+
 // Wave SVG divider
 function WaveDivider({ flip = false, fromColor = "#f5f5f4", toColor = "#ffffff" }) {
   return (
@@ -74,13 +108,27 @@ function AsianPattern({ opacity = 0.05 }: { opacity?: number }) {
   );
 }
 
+// Floating sakura petal
+function SakuraPetal({ style }: { style: React.CSSProperties }) {
+  return (
+    <motion.div
+      className="absolute text-pink-300 text-lg pointer-events-none select-none"
+      style={style}
+      animate={{ y: [0, 80, 160], x: [0, 20, -10], rotate: [0, 180, 360], opacity: [0.8, 0.6, 0] }}
+      transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+    >
+      🌸
+    </motion.div>
+  );
+}
+
 export default function Home() {
   const [navOpen, setNavOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeReview, setActiveReview] = useState(0);
 
   const today = new Date().getDay(); // 0=Sun, 1=Mon, ...
-  const todayIndex = today === 0 ? 6 : today - 1; // map to our array (Mon=0 ... Sun=6)
+  const todayIndex = today === 0 ? 6 : today - 1;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -98,6 +146,7 @@ export default function Home() {
   const navLinks = [
     { href: "#meista", label: "Meistä" },
     { href: "#menu", label: "Menu" },
+    { href: "#kuvagalleria", label: "Ruokakuvat" },
     { href: "#hinnat", label: "Hinnat" },
     { href: "#arvostelut", label: "Arvostelut" },
     { href: "#yhteystiedot", label: "Yhteystiedot" },
@@ -113,7 +162,7 @@ export default function Home() {
               <span className="text-xl">🍱</span>
               <span className="text-lg">Toyama <span className="text-red-500">Sushi & Wok</span></span>
             </a>
-            <div className="hidden md:flex items-center gap-8">
+            <div className="hidden md:flex items-center gap-6">
               {navLinks.map((link) => (
                 <a key={link.href} href={link.href} className={`text-sm font-medium transition-colors hover:text-red-500 ${scrolled ? "text-stone-700" : "text-white/90"}`}>
                   {link.label}
@@ -155,13 +204,21 @@ export default function Home() {
         {/* Decorative circles */}
         <div className="absolute top-20 right-10 w-64 h-64 rounded-full bg-red-600/10 blur-3xl" />
         <div className="absolute bottom-20 left-10 w-80 h-80 rounded-full bg-red-800/15 blur-3xl" />
-        {/* Floating kanji-style decorative text */}
+        {/* Floating kanji decorative text */}
         <div className="absolute left-6 top-1/3 text-8xl font-bold text-white/5 select-none hidden lg:block" style={{ writingMode: "vertical-rl" }}>寿司</div>
         <div className="absolute right-6 top-1/4 text-8xl font-bold text-white/5 select-none hidden lg:block" style={{ writingMode: "vertical-rl" }}>炒鍋</div>
+        {/* Additional kanji */}
+        <div className="absolute left-1/4 bottom-16 text-6xl font-bold text-white/3 select-none hidden xl:block" style={{ writingMode: "vertical-rl" }}>美味</div>
+        <div className="absolute right-1/4 top-20 text-5xl font-bold text-white/3 select-none hidden xl:block" style={{ writingMode: "vertical-rl" }}>和食</div>
+
+        {/* Floating sakura petals */}
+        <SakuraPetal style={{ left: "15%", top: "10%" }} />
+        <SakuraPetal style={{ left: "70%", top: "5%" }} />
+        <SakuraPetal style={{ left: "40%", top: "15%", animationDelay: "2s" }} />
 
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            {/* Red lantern row */}
+            {/* Lantern row */}
             <div className="flex justify-center gap-6 mb-8">
               {["🏮", "🌸", "🏮"].map((e, i) => (
                 <motion.span key={i} className="text-2xl" animate={{ y: [0, -5, 0] }} transition={{ duration: 3, repeat: Infinity, delay: i * 0.4 }}>
@@ -173,7 +230,7 @@ export default function Home() {
             <h1 className="text-5xl sm:text-7xl font-bold text-white mb-3 leading-tight">Toyama</h1>
             <h2 className="text-2xl sm:text-4xl font-light text-red-300 mb-8 tracking-widest">Sushi & Wok</h2>
             <p className="text-xl text-stone-300 mb-10 max-w-xl mx-auto leading-relaxed">
-              Tuoretta sushia ja monipuolisia wok-herkkuja — aasialaiset maut sydämessä Iitä.
+              Tuoretta sushia ja monipuolisia wok-herkkuja — aasialaiset maut Iin sydämessä.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a href="#menu" className="bg-red-600 hover:bg-red-700 text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-200 hover:scale-105 shadow-lg">
@@ -212,14 +269,28 @@ export default function Home() {
             <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
               <p className="text-red-500 text-sm font-semibold tracking-widest uppercase mb-3">Meistä</p>
               <h2 className="text-4xl font-bold text-stone-800 mb-6 leading-tight">
-                Aasian maut<br />sydämessä Iitä
+                Aasian maut<br />Iin sydämessä
               </h2>
               <p className="text-stone-600 text-lg leading-relaxed mb-6">
-                Tervetuloa Toyama Sushi & Wok -ravintolaan! Löydät meidät Kärkkäisen vierestä. Buffetissamme on laaja valikoima tuoretta sushia ja lämpimiä wok-ruokia.
+                Tervetuloa Toyama Sushi & Wok -ravintolaan! Löydät meidät osoitteesta <strong>Sorosentie 2, 91100 Ii</strong>, Kärkkäisen vierestä. Buffetissamme on laaja valikoima tuoretta sushia ja lämpimiä wok-ruokia.
               </p>
               <p className="text-stone-600 leading-relaxed mb-8">
-                Panostamme tuoreuteen, monipuolisuuteen ja ystävälliseen palveluun. Gluteenittomat vaihtoehdot on merkitty selkeästi, jotta kaikki voivat nauttia aterialla huoletta.
+                Panostamme japanilaiseen tarkkuuteen, autenttisiin mauihin ja ystävälliseen palveluun. Gluteenittomat vaihtoehdot on merkitty selkeästi, jotta kaikki voivat nauttia aterialla huoletta.
               </p>
+              {/* Japanese philosophy badges */}
+              <div className="flex flex-wrap gap-2 mb-6">
+                {[
+                  { kanji: "新鮮", label: "Tuoreus" },
+                  { kanji: "丁寧", label: "Huolellisuus" },
+                  { kanji: "美味", label: "Herkullinen" },
+                  { kanji: "和", label: "Harmonia" },
+                ].map((b) => (
+                  <div key={b.kanji} className="flex items-center gap-1.5 bg-red-50 border border-red-100 rounded-full px-3 py-1.5 text-sm">
+                    <span className="text-red-600 font-bold text-base">{b.kanji}</span>
+                    <span className="text-stone-600">{b.label}</span>
+                  </div>
+                ))}
+              </div>
               <div className="flex flex-col gap-3">
                 {[
                   "Tuore sushi päivittäin",
@@ -282,6 +353,34 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
+
+          {/* Japanese cuisine details strip */}
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-12 bg-white rounded-2xl border border-stone-100 p-8">
+            <h3 className="text-center font-bold text-stone-800 text-xl mb-6 flex items-center justify-center gap-2">
+              <span className="text-2xl">🇯🇵</span> Japanilaisen keittiön helmiä
+            </h3>
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
+              {[
+                { kanji: "握り", name: "Nigiri-sushi", desc: "Käsin muotoiltu riisipallo tuoreen kalan kera — sushi parhaimmillaan." },
+                { kanji: "巻き", name: "Maki-rulat", desc: "Merilevään kääritty sushi, täytteenä kala, kasvikset tai katkarapu." },
+                { kanji: "照り焼き", name: "Teriyaki", desc: "Soijalla, mirillä ja sokerilla glaseerattu kana — makea-suolainen klassikko." },
+                { kanji: "春巻き", name: "Kevätrullat", desc: "Rapeaksi friteerattu rulla täytteenä tuoreet kasvikset ja liha." },
+                { kanji: "味噌汁", name: "Miso-keitto", desc: "Perinteinen japanilainen keitto, täynnä umami-makua." },
+                { kanji: "炒め物", name: "Wok-ruoat", desc: "Korkealla lämmöllä nopeasti valmistettu — maut tiivistyneenä." },
+              ].map((dish) => (
+                <div key={dish.kanji} className="flex gap-3 items-start p-3 rounded-xl hover:bg-red-50 transition-colors">
+                  <div className="text-2xl text-red-600 font-bold min-w-[3rem] text-center bg-red-50 rounded-lg py-1 px-2 border border-red-100">
+                    {dish.kanji}
+                  </div>
+                  <div>
+                    <div className="font-semibold text-stone-800 text-sm">{dish.name}</div>
+                    <div className="text-stone-500 text-xs mt-0.5 leading-relaxed">{dish.desc}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
           <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="mt-8 flex items-center justify-center gap-2 text-stone-500 text-sm">
             <Wheat size={15} className="text-amber-500" />
             <span>Gluteenittomat vaihtoehdot merkitty selkeästi</span>
@@ -289,7 +388,68 @@ export default function Home() {
         </div>
       </section>
 
-      <WaveDivider fromColor="#f5f5f4" toColor="#ffffff" />
+      <WaveDivider fromColor="#f5f5f4" toColor="#0c0a09" flip />
+
+      {/* Food Gallery */}
+      <section id="kuvagalleria" className="py-20 bg-stone-950 relative overflow-hidden">
+        <AsianPattern opacity={0.04} />
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-800 via-red-500 to-red-800" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
+            <div className="flex justify-center gap-3 text-2xl mb-4">🍣🍱🥢</div>
+            <p className="text-red-400 text-sm font-semibold tracking-widest uppercase mb-3">Ruokakuvat</p>
+            <h2 className="text-4xl font-bold text-white mb-4">Katso, mitä tarjoilemme</h2>
+            <p className="text-stone-400 text-lg max-w-xl mx-auto">Tuoretta sushia, täyteläisiä rolleja ja herkullisia wok-ruokia — kaikki buffetissa.</p>
+          </motion.div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            {foodGallery.map((img, i) => (
+              <motion.div
+                key={img.label}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="group relative overflow-hidden rounded-2xl aspect-square"
+              >
+                <img
+                  src={img.url}
+                  alt={img.label}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                  <div className="font-bold text-white text-sm">{img.label}</div>
+                  <div className="text-stone-300 text-xs mt-0.5">{img.desc}</div>
+                </div>
+                {/* Always visible label on mobile */}
+                <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/60 to-transparent md:hidden">
+                  <div className="font-semibold text-white text-xs">{img.label}</div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Sushi types info */}
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-12 grid sm:grid-cols-4 gap-4">
+            {[
+              { emoji: "🍣", name: "Nigiri", detail: "Riisipallo + kala" },
+              { emoji: "🌀", name: "Maki", detail: "Norilevässä kääritty" },
+              { emoji: "🌯", name: "Temaki", detail: "Käsin kääritty tuutti" },
+              { emoji: "🔄", name: "Uramaki", detail: "Riisi ulkopuolella" },
+            ].map((s) => (
+              <div key={s.name} className="bg-stone-800/60 border border-stone-700/50 rounded-xl p-4 text-center hover:bg-red-900/20 hover:border-red-700/40 transition-all">
+                <div className="text-3xl mb-2">{s.emoji}</div>
+                <div className="font-bold text-white text-sm">{s.name}</div>
+                <div className="text-stone-400 text-xs mt-1">{s.detail}</div>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      <WaveDivider fromColor="#0c0a09" toColor="#ffffff" />
 
       {/* Pricing */}
       <section id="hinnat" className="py-20 bg-white relative overflow-hidden">
@@ -474,8 +634,17 @@ export default function Home() {
                 <MapPin size={22} />
               </div>
               <h3 className="font-bold text-stone-800 text-lg mb-3">Sijainti</h3>
-              <p className="text-stone-700 font-medium">Kärkkäisen vieressä</p>
-              <p className="text-stone-600">Ii, Suomi</p>
+              <p className="text-stone-700 font-semibold">Sorosentie 2</p>
+              <p className="text-stone-700 font-semibold">91100 Ii</p>
+              <p className="text-stone-500 text-sm mt-1">Kärkkäisen vieressä</p>
+              <a
+                href="https://maps.google.com/?q=Sorosentie+2,+91100+Ii"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-red-500 hover:text-red-700 text-sm font-medium mt-3 transition-colors"
+              >
+                Avaa kartalla <ExternalLink size={13} />
+              </a>
             </motion.div>
 
             {/* Phone */}
@@ -522,15 +691,31 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* Map placeholder */}
+          {/* Map embed */}
           <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
-            className="rounded-2xl overflow-hidden bg-stone-100 h-56 flex items-center justify-center border border-stone-200">
-            <div className="text-center text-stone-500">
-              <MapPin size={32} className="mx-auto mb-3 text-red-400" />
-              <p className="font-medium text-stone-700">Kärkkäisen vieressä, Ii</p>
-              <p className="text-sm mt-1">Hae Googlesta: Toyama Sushi & Wok Ii</p>
-            </div>
+            className="rounded-2xl overflow-hidden border border-stone-200 h-64">
+            <iframe
+              title="Toyama Sushi & Wok sijainti"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3Kzs&q=Sorosentie+2,+91100+Ii,+Finland"
+            />
           </motion.div>
+          {/* Fallback map placeholder if embed fails */}
+          <div className="mt-3 text-center">
+            <a
+              href="https://maps.google.com/?q=Sorosentie+2,+91100+Ii,+Finland"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-red-500 hover:text-red-700 text-sm font-medium transition-colors"
+            >
+              <MapPin size={14} /> Avaa Google Mapsissa — Sorosentie 2, 91100 Ii <ExternalLink size={13} />
+            </a>
+          </div>
         </div>
       </section>
 
@@ -544,7 +729,7 @@ export default function Home() {
             <div>
               <span className="text-white font-bold text-lg">Toyama</span>
               <span className="text-red-500 font-bold text-lg"> Sushi & Wok</span>
-              <p className="text-stone-600 text-xs">Kärkkäisen vieressä, Ii</p>
+              <p className="text-stone-600 text-xs">Sorosentie 2, 91100 Ii</p>
             </div>
           </div>
           <p className="text-sm text-stone-600">© {new Date().getFullYear()} Toyama Sushi & Wok. Kaikki oikeudet pidätetään.</p>
