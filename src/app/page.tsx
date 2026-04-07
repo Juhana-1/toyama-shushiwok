@@ -45,7 +45,7 @@ const hours = [
   { day: "Keskiviikko", time: "10:30–20:00" },
   { day: "Torstai", time: "10:30–20:00" },
   { day: "Perjantai", time: "10:30–20:00" },
-  { day: "Lauantai", time: "11:00–20:00" },
+  { day: "Lauantai", time: "12:00–20:00" },
   { day: "Sunnuntai", time: "12:00–19:00" },
 ];
 
