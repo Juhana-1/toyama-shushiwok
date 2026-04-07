@@ -76,7 +76,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <a href="#" className={`text-xl font-bold tracking-tight transition-colors ${scrolled ? "text-stone-800" : "text-white"}`}>
-              Aasia Buffet <span className="text-red-500">Ii</span>
+              Toyama <span className="text-red-500">Sushi & Wok</span>
             </a>
             {/* Desktop nav */}
             <div className="hidden md:flex items-center gap-8">
@@ -144,7 +144,7 @@ export default function Home() {
               Iin uusi aasialainen ravintola
             </p>
             <h1 className="text-5xl sm:text-7xl font-bold text-white mb-6 leading-tight">
-              Aasia Buffet
+              Toyama Sushi & Wok
             </h1>
             <p className="text-xl sm:text-2xl text-stone-300 mb-8 max-w-2xl mx-auto leading-relaxed">
               Tuoretta sushia, monipuolisia aasialaisia makuja ja lämmin palvelu — kaikki yhdessä buffetissa.
@@ -206,7 +206,7 @@ export default function Home() {
                 Aasian maut<br />sydämessä Iitä
               </h2>
               <p className="text-stone-600 text-lg leading-relaxed mb-6">
-                Tervetuloa Iin uuteen aasialaiseen ravintolaan! Löydät meidät Kärkkäisen vierestä. Buffetissamme on laaja valikoima tuoretta sushia ja lämpimiä aasialaisia ruokia.
+                Tervetuloa Toyama Sushi & Wok -ravintolaan! Löydät meidät Kärkkäisen vierestä. Buffetissamme on laaja valikoima tuoretta sushia ja lämpimiä aasialaisia ruokia.
               </p>
               <p className="text-stone-600 leading-relaxed mb-8">
                 Panostamme tuoreuteen, monipuolisuuteen ja ystävälliseen palveluun. Gluteenittomat vaihtoehdot on merkitty selkeästi, jotta kaikki voivat nauttia aterialla huoletta.
@@ -483,7 +483,7 @@ export default function Home() {
             <div className="text-center text-stone-500">
               <MapPin size={32} className="mx-auto mb-3 text-red-400" />
               <p className="font-medium">Kärkkäisen vieressä, Ii</p>
-              <p className="text-sm mt-1">Hae Googlesta: Aasia Buffet Ii</p>
+              <p className="text-sm mt-1">Hae Googlesta: Toyama Sushi & Wok Ii</p>
             </div>
           </motion.div>
         </div>
@@ -493,10 +493,10 @@ export default function Home() {
       <footer className="bg-stone-900 text-stone-400 py-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <span className="text-white font-bold text-lg">Aasia Buffet</span>
-            <span className="text-red-500 font-bold text-lg"> Ii</span>
+            <span className="text-white font-bold text-lg">Toyama</span>
+            <span className="text-red-500 font-bold text-lg"> Sushi & Wok</span>
           </div>
-          <p className="text-sm text-stone-500">© {new Date().getFullYear()} Aasia Buffet Ii. Kaikki oikeudet pidätetään.</p>
+          <p className="text-sm text-stone-500">© {new Date().getFullYear()} Toyama Sushi & Wok. Kaikki oikeudet pidätetään.</p>
           <div className="flex items-center gap-2 text-sm">
             <div className="w-2 h-2 rounded-full bg-green-500" />
             <span>Auki tänään</span>
