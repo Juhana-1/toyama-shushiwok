@@ -30,6 +30,11 @@ const reviews = [
     rating: 5,
     text: "Todella hyvä sushi-buffet. Omistaja vastaa arvosteluihin, mikä kertoo sitoutuneesta asiakaspalvelusta. Ruoka oli maukasta ja monipuolista. Hinta täysin kohtuullinen.",
   },
+  {
+    name: "Markus V.",
+    rating: 5,
+    text: "Kävin ensimmäistä kertaa ja yllätyin positiivisesti! Sushi oli tuoretta ja California rollit erityisen hyviä. Wok-ruoat olivat maukkaita ja monipuolisia. Ehdottomasti paras löytö Iissä — tulen takaisin!",
+  },
 ];
 
 const menuItems = [
@@ -57,7 +62,7 @@ const foodGallery = [
     desc: "Tuoretta nigiriä ja maki-rullia",
   },
   {
-    url: "https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=600&q=80",
+    url: "https://images.unsplash.com/photo-1562802378-063ec186a863?w=600&q=80",
     label: "California Rolls",
     desc: "Klassisia California rolleja",
   },
