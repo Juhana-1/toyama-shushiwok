@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import { MapPin, Clock, Phone, Star, ChevronDown, Menu, X, Wheat, CheckCircle, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -152,7 +151,6 @@ export default function Home() {
     { href: "#arvostelut", label: "Arvostelut" },
     { href: "#yhteystiedot", label: "Yhteystiedot" },
   ];
-  const menuPageLink = "/menu";
 
   return (
     <div className="min-h-screen bg-white font-sans">
@@ -170,9 +168,6 @@ export default function Home() {
                   {link.label}
                 </a>
               ))}
-              <Link href={menuPageLink} className={`text-sm font-semibold px-4 py-1.5 rounded-full border transition-all hover:scale-105 ${scrolled ? "border-red-500 text-red-600 hover:bg-red-600 hover:text-white" : "border-red-400 text-red-300 hover:bg-red-600 hover:text-white hover:border-red-600"}`}>
-                🍣 Koko menu
-              </Link>
               <a href="tel:0449893215" className={`flex items-center gap-1.5 text-sm font-semibold transition-colors hover:text-red-400 ${scrolled ? "text-red-600" : "text-red-300"}`}>
                 <Phone size={14} /> 044 989 3215
               </a>
@@ -191,9 +186,6 @@ export default function Home() {
                     {link.label}
                   </a>
                 ))}
-                <Link href={menuPageLink} onClick={() => setNavOpen(false)} className="flex items-center gap-2 text-red-600 font-semibold py-2 border-b border-stone-50">
-                  🍣 Koko menu — oma sivu
-                </Link>
                 <a href="tel:0449893215" className="flex items-center gap-2 text-red-600 font-semibold py-2">
                   <Phone size={15} /> 044 989 3215
                 </a>
@@ -241,11 +233,8 @@ export default function Home() {
               Tuoretta sushia ja monipuolisia wok-herkkuja — aasialaiset maut Iin sydämessä.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href={menuPageLink} className="bg-red-600 hover:bg-red-700 text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-200 hover:scale-105 shadow-lg">
-                🍣 Katso täysi menu
-              </Link>
-              <a href="#menu" className="border border-white/30 hover:border-red-400 text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-200 hover:bg-red-900/30">
-                Selaa buffetia
+              <a href="#menu" className="bg-red-600 hover:bg-red-700 text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-200 hover:scale-105 shadow-lg">
+                🍣 Katso menu
               </a>
               <a href="tel:0449893215" className="border border-white/30 hover:border-red-400 text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-200 hover:bg-red-900/30 flex items-center gap-2">
                 <Phone size={16} /> 044 989 3215
