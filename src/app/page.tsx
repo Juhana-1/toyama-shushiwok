@@ -231,7 +231,7 @@ export default function Home() {
                 </motion.span>
               ))}
             </div>
-            <p className="text-red-400 text-sm font-semibold tracking-widest uppercase mb-4">Iin uusi aasialainen ravintola</p>
+            <p className="text-red-400 text-sm font-semibold tracking-widest uppercase mb-4">Aasialainen ravintola Iissä</p>
             <h1 className="text-5xl sm:text-7xl font-bold text-white mb-3 leading-tight">Toyama</h1>
             <h2 className="text-2xl sm:text-4xl font-light text-red-300 mb-8 tracking-widest">Sushi & Wok</h2>
             <p className="text-xl text-stone-300 mb-10 max-w-xl mx-auto leading-relaxed">
