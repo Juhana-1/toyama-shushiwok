@@ -266,6 +266,48 @@ export default function Home() {
 
       <WaveDivider fromColor="#1c0a09" toColor="#ffffff" />
 
+      {/* Opening hours bar */}
+      <section className="bg-white border-b border-stone-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex flex-col items-center gap-6">
+            <div className="flex items-center gap-2">
+              <Clock size={18} className="text-red-500" />
+              <span className="text-sm font-semibold tracking-widest uppercase text-red-500">Aukioloajat</span>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 w-full max-w-4xl">
+              {hours.map((h, i) => (
+                <div
+                  key={h.day}
+                  className={`flex flex-col items-center justify-center rounded-xl py-3 px-2 text-center transition-all ${
+                    i === todayIndex
+                      ? "bg-red-600 text-white shadow-lg scale-105"
+                      : "bg-stone-50 border border-stone-100 text-stone-700"
+                  }`}
+                >
+                  <span className={`text-xs font-bold uppercase tracking-wide mb-1 ${i === todayIndex ? "text-red-200" : "text-stone-400"}`}>
+                    {h.day.slice(0, 2)}
+                  </span>
+                  <span className={`text-xs font-semibold ${i === todayIndex ? "text-white" : "text-stone-600"}`}>
+                    {h.time}
+                  </span>
+                  {i === todayIndex && (
+                    <span className="mt-1 text-[10px] bg-white/20 rounded-full px-2 py-0.5 text-white font-medium">Tänään</span>
+                  )}
+                </div>
+              ))}
+            </div>
+            <div className="flex items-center gap-2 text-stone-500 text-sm">
+              <div className="w-2 h-2 rounded-full bg-green-500" />
+              <span>Tänään auki: <strong className="text-stone-700">{hours[todayIndex].time}</strong></span>
+              <span className="text-stone-300 mx-1">·</span>
+              <a href="tel:0449893215" className="text-red-500 hover:text-red-700 font-medium transition-colors flex items-center gap-1">
+                <Phone size={13} /> 044 989 3215
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* About */}
       <section id="meista" className="py-20 bg-white relative overflow-hidden">
         <AsianPattern opacity={0.025} />
