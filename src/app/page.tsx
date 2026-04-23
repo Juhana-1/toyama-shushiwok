@@ -373,63 +373,49 @@ export default function Home() {
       <WaveDivider fromColor="#ffffff" toColor="#f5f5f4" flip />
 
       {/* Menu */}
-      <section id="menu" className="py-20 bg-stone-50 relative overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
-            <div className="flex justify-center gap-3 text-2xl mb-4">🍱🍜🍣</div>
-            <p className="text-red-500 text-sm font-semibold tracking-widest uppercase mb-3">Buffet</p>
-            <h2 className="text-4xl font-bold text-stone-800 mb-4">Mitä löydät buffetista</h2>
-            <p className="text-stone-500 text-lg max-w-xl mx-auto">Laaja valikoima aasialaisia herkkuja — jokaiselle jotain.</p>
+      <section id="menu" className="py-16 bg-stone-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-10">
+            <p className="text-red-500 text-sm font-semibold tracking-widest uppercase mb-2">Buffet</p>
+            <h2 className="text-3xl font-bold text-stone-800">Mitä löydät buffetista</h2>
           </motion.div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 gap-4">
             {menuItems.map((section, i) => (
-              <motion.div key={section.category} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all border border-stone-100 hover:border-red-100">
-                <div className="flex items-center gap-2 mb-4 pb-3 border-b border-stone-100">
-                  <span className="text-2xl">{section.emoji}</span>
-                  <h3 className="font-bold text-stone-800">{section.category}</h3>
+              <motion.div key={section.category} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
+                className="bg-white rounded-xl p-5 border border-stone-100">
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="text-xl">{section.emoji}</span>
+                  <h3 className="font-semibold text-stone-800">{section.category}</h3>
                 </div>
-                <ul className="space-y-2">
-                  {section.items.map((item) => (
-                    <li key={item} className="text-stone-600 text-sm flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-red-400 flex-shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                <p className="text-stone-500 text-sm">{section.items.join(" · ")}</p>
               </motion.div>
             ))}
           </div>
 
-          {/* Japanese cuisine details strip */}
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-12 bg-white rounded-2xl border border-stone-100 p-8">
-            <h3 className="text-center font-bold text-stone-800 text-xl mb-6 flex items-center justify-center gap-2">
-              <span className="text-2xl">🇯🇵</span> Japanilaisen keittiön helmiä
+          {/* Japanilaisen keittiön helmiä */}
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-8 bg-white rounded-xl border border-stone-100 p-6">
+            <h3 className="font-semibold text-stone-800 mb-4 flex items-center gap-2">
+              <span>🇯🇵</span> Japanilaisen keittiön helmiä
             </h3>
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {[
-                { kanji: "握り", name: "Nigiri-sushi", desc: "Käsin muotoiltu riisipallo tuoreen kalan kera — sushi parhaimmillaan." },
-                { kanji: "巻き", name: "Maki-rulat", desc: "Merilevään kääritty sushi, täytteenä kala, kasvikset tai katkarapu." },
-                { kanji: "照り焼き", name: "Teriyaki", desc: "Soijalla, mirillä ja sokerilla glaseerattu kana — makea-suolainen klassikko." },
-                { kanji: "春巻き", name: "Kevätrullat", desc: "Rapeaksi friteerattu rulla täytteenä tuoreet kasvikset ja liha." },
-                { kanji: "味噌汁", name: "Miso-keitto", desc: "Perinteinen japanilainen keitto, täynnä umami-makua." },
-                { kanji: "炒め物", name: "Wok-ruoat", desc: "Korkealla lämmöllä nopeasti valmistettu — maut tiivistyneenä." },
+                { kanji: "握り", name: "Nigiri" },
+                { kanji: "巻き", name: "Maki" },
+                { kanji: "照り焼き", name: "Teriyaki" },
+                { kanji: "春巻き", name: "Kevätrullat" },
+                { kanji: "味噌汁", name: "Miso-keitto" },
+                { kanji: "炒め物", name: "Wok" },
               ].map((dish) => (
-                <div key={dish.kanji} className="flex gap-3 items-start p-3 rounded-xl hover:bg-red-50 transition-colors">
-                  <div className="text-2xl text-red-600 font-bold min-w-[3rem] text-center bg-red-50 rounded-lg py-1 px-2 border border-red-100">
-                    {dish.kanji}
-                  </div>
-                  <div>
-                    <div className="font-semibold text-stone-800 text-sm">{dish.name}</div>
-                    <div className="text-stone-500 text-xs mt-0.5 leading-relaxed">{dish.desc}</div>
-                  </div>
+                <div key={dish.kanji} className="flex items-center gap-2">
+                  <span className="text-red-600 font-bold text-sm w-10 shrink-0">{dish.kanji}</span>
+                  <span className="text-stone-600 text-sm">{dish.name}</span>
                 </div>
               ))}
             </div>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="mt-8 flex items-center justify-center gap-2 text-stone-500 text-sm">
-            <Wheat size={15} className="text-amber-500" />
+          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="mt-5 flex items-center justify-center gap-2 text-stone-400 text-sm">
+            <Wheat size={14} className="text-amber-500" />
             <span>Gluteenittomat vaihtoehdot merkitty selkeästi</span>
           </motion.div>
         </div>
@@ -438,61 +424,34 @@ export default function Home() {
       <WaveDivider fromColor="#f5f5f4" toColor="#0c0a09" flip />
 
       {/* Food Gallery */}
-      <section id="kuvagalleria" className="py-20 bg-stone-950 relative overflow-hidden">
-        <AsianPattern opacity={0.04} />
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-800 via-red-500 to-red-800" />
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
-            <div className="flex justify-center gap-3 text-2xl mb-4">🍣🍱🥢</div>
-            <p className="text-red-400 text-sm font-semibold tracking-widest uppercase mb-3">Ruokakuvat</p>
-            <h2 className="text-4xl font-bold text-white mb-4">Katso, mitä tarjoilemme</h2>
-            <p className="text-stone-400 text-lg max-w-xl mx-auto">Tuoretta sushia, täyteläisiä rolleja ja herkullisia wok-ruokia — kaikki buffetissa.</p>
+      <section id="kuvagalleria" className="py-16 bg-stone-950">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-8">
+            <p className="text-red-400 text-sm font-semibold tracking-widest uppercase mb-2">Ruokakuvat</p>
+            <h2 className="text-3xl font-bold text-white">Katso, mitä tarjoilemme</h2>
           </motion.div>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
             {foodGallery.map((img, i) => (
               <motion.div
                 key={img.label}
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, scale: 0.97 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="group relative overflow-hidden rounded-2xl aspect-square"
+                transition={{ delay: i * 0.08 }}
+                className="relative overflow-hidden rounded-xl aspect-square"
               >
                 <img
                   src={img.url}
                   alt={img.label}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="w-full h-full object-cover"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                  <div className="font-bold text-white text-sm">{img.label}</div>
-                  <div className="text-stone-300 text-xs mt-0.5">{img.desc}</div>
-                </div>
-                {/* Always visible label on mobile */}
-                <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/60 to-transparent md:hidden">
-                  <div className="font-semibold text-white text-xs">{img.label}</div>
+                <div className="absolute bottom-0 left-0 right-0 px-3 py-2 bg-gradient-to-t from-black/60 to-transparent">
+                  <div className="text-white text-xs font-medium">{img.label}</div>
                 </div>
               </motion.div>
             ))}
           </div>
-
-          {/* Sushi types info */}
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-12 grid sm:grid-cols-4 gap-4">
-            {[
-              { emoji: "🍣", name: "Nigiri", detail: "Riisipallo + kala" },
-              { emoji: "🌀", name: "Maki", detail: "Norilevässä kääritty" },
-              { emoji: "🌯", name: "Temaki", detail: "Käsin kääritty tuutti" },
-              { emoji: "🔄", name: "Uramaki", detail: "Riisi ulkopuolella" },
-            ].map((s) => (
-              <div key={s.name} className="bg-stone-800/60 border border-stone-700/50 rounded-xl p-4 text-center hover:bg-red-900/20 hover:border-red-700/40 transition-all">
-                <div className="text-3xl mb-2">{s.emoji}</div>
-                <div className="font-bold text-white text-sm">{s.name}</div>
-                <div className="text-stone-400 text-xs mt-1">{s.detail}</div>
-              </div>
-            ))}
-          </motion.div>
         </div>
       </section>
 
