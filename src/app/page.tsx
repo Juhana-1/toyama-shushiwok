@@ -399,21 +399,19 @@ export default function Home() {
                   <div className="text-sm text-stone-500">{card.desc}</div>
                 </div>
               ))}
-              {/* Allergen info card spanning full width */}
-              <div className="col-span-2 bg-stone-50 border border-stone-100 rounded-2xl p-6">
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="text-xl">🌾</span>
-                  <span className="font-semibold text-stone-800">Erityisruokavaliot merkitty</span>
-                </div>
-                <div className="flex flex-col gap-2">
+              {/* Allergen info card */}
+              <div className="bg-stone-50 border border-stone-100 rounded-2xl p-6 text-center hover:bg-red-50 hover:border-red-100 transition-all">
+                <div className="text-4xl mb-3">🌾</div>
+                <div className="font-semibold text-stone-800 mb-3">Erityisruokavaliot</div>
+                <div className="flex flex-col gap-1.5 items-start mx-auto w-fit">
                   {[
                     { code: "G", label: "Gluteeniton", color: "bg-amber-100 text-amber-700 border-amber-200" },
                     { code: "L", label: "Laktoositon", color: "bg-blue-100 text-blue-700 border-blue-200" },
                     { code: "V", label: "Kasvis", color: "bg-green-100 text-green-700 border-green-200" },
                   ].map((b) => (
-                    <div key={b.code} className="flex items-center gap-3">
-                      <span className={`text-xs font-bold px-2 py-1 rounded border w-8 text-center ${b.color}`}>{b.code}</span>
-                      <span className="text-stone-600 text-sm">{b.label}</span>
+                    <div key={b.code} className="flex items-center gap-2">
+                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${b.color}`}>{b.code}</span>
+                      <span className="text-stone-500 text-sm">{b.label}</span>
                     </div>
                   ))}
                 </div>
