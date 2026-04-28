@@ -240,9 +240,7 @@ export default function Home() {
         {/* Background photo */}
         <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/hero-bg.jpg')" }} />
         {/* Dark overlay to keep text readable */}
-        <div className="absolute inset-0 bg-gradient-to-br from-stone-950/90 via-red-950/80 to-stone-900/90" />
-        {/* Asian pattern overlay */}
-        <AsianPattern opacity={0.05} />
+        <div className="absolute inset-0 bg-gradient-to-br from-stone-950/75 via-red-950/60 to-stone-900/70" />
         {/* Decorative circles */}
         <div className="absolute top-20 right-10 w-64 h-64 rounded-full bg-red-600/10 blur-3xl" />
         <div className="absolute bottom-20 left-10 w-80 h-80 rounded-full bg-red-800/15 blur-3xl" />
