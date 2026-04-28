@@ -400,18 +400,21 @@ export default function Home() {
                 </div>
               ))}
               {/* Allergen info card spanning full width */}
-              <div className="col-span-2 bg-stone-50 border border-stone-100 rounded-2xl p-6 hover:bg-red-50 hover:border-red-100 transition-all">
-                <div className="text-4xl mb-3 text-center">🌾</div>
-                <div className="font-semibold text-stone-800 mb-3 text-center">Erityisruokavaliot merkitty</div>
-                <div className="flex justify-center gap-3">
+              <div className="col-span-2 bg-stone-50 border border-stone-100 rounded-2xl p-6">
+                <div className="flex items-center gap-2 mb-4">
+                  <span className="text-xl">🌾</span>
+                  <span className="font-semibold text-stone-800">Erityisruokavaliot merkitty</span>
+                </div>
+                <div className="flex flex-col gap-2">
                   {[
                     { code: "G", label: "Gluteeniton", color: "bg-amber-100 text-amber-700 border-amber-200" },
                     { code: "L", label: "Laktoositon", color: "bg-blue-100 text-blue-700 border-blue-200" },
                     { code: "V", label: "Kasvis", color: "bg-green-100 text-green-700 border-green-200" },
                   ].map((b) => (
-                    <span key={b.code} className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border ${b.color}`}>
-                      <span className="font-bold">{b.code}</span> = {b.label}
-                    </span>
+                    <div key={b.code} className="flex items-center gap-3">
+                      <span className={`text-xs font-bold px-2 py-1 rounded border w-8 text-center ${b.color}`}>{b.code}</span>
+                      <span className="text-stone-600 text-sm">{b.label}</span>
+                    </div>
                   ))}
                 </div>
               </div>
