@@ -92,8 +92,18 @@ const hours = [
 // Food gallery images from Unsplash (free, no auth needed)
 const foodGallery = [
   {
+    url: "/ravintola-sushi.jpg",
+    label: "Sushi-tiski",
+    desc: "Tuoretta sushia suoraan ravintolastamme",
+  },
+  {
+    url: "/ravintola-lammint.jpg",
+    label: "Lämpimät ruoat",
+    desc: "Monipuolinen lämminruokabuffet",
+  },
+  {
     url: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&q=80",
-    label: "Sushi-valikoima",
+    label: "Nigiri-valikoima",
     desc: "Tuoretta nigiriä ja maki-rullia",
   },
   {
@@ -102,19 +112,9 @@ const foodGallery = [
     desc: "Klassisia California rolleja",
   },
   {
-    url: "https://images.unsplash.com/photo-1563612116625-3012372fccce?w=600&q=80",
-    label: "Dragon Roll",
-    desc: "Täyteläinen dragon roll",
-  },
-  {
     url: "https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&q=80",
     label: "Sashimi",
     desc: "Tuoretta lohisashimia",
-  },
-  {
-    url: "https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80",
-    label: "Wok-ruoat",
-    desc: "Aromaattiset wok-kasvikset",
   },
   {
     url: "https://images.unsplash.com/photo-1555126634-323283e090fa?w=600&q=80",
@@ -387,34 +387,26 @@ export default function Home() {
                 ))}
               </div>
             </motion.div>
-            <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="grid grid-cols-2 gap-4">
-              {[
-                { emoji: "🍣", label: "Sushi", desc: "Tuoretta ja maukasta" },
-                { emoji: "🥢", label: "Wok", desc: "Räiskyvät maut" },
-                { emoji: "🏮", label: "Tunnelma", desc: "Aasialainen fiilis" },
-              ].map((card) => (
-                <div key={card.label} className="bg-stone-50 border border-stone-100 rounded-2xl p-6 text-center hover:bg-red-50 hover:border-red-100 transition-all">
-                  <div className="text-4xl mb-3">{card.emoji}</div>
-                  <div className="font-semibold text-stone-800 mb-1">{card.label}</div>
-                  <div className="text-sm text-stone-500">{card.desc}</div>
-                </div>
-              ))}
-              {/* Allergen info card */}
-              <div className="bg-stone-50 border border-stone-100 rounded-2xl p-6 text-center hover:bg-red-50 hover:border-red-100 transition-all">
-                <div className="text-4xl mb-3">🌾</div>
-                <div className="font-semibold text-stone-800 mb-3">Erityisruokavaliot</div>
-                <div className="flex flex-col gap-1.5 items-start mx-auto w-fit">
-                  {[
-                    { code: "G", label: "Gluteeniton", color: "bg-amber-100 text-amber-700 border-amber-200" },
-                    { code: "L", label: "Laktoositon", color: "bg-blue-100 text-blue-700 border-blue-200" },
-                    { code: "V", label: "Kasvis", color: "bg-green-100 text-green-700 border-green-200" },
-                  ].map((b) => (
-                    <div key={b.code} className="flex items-center gap-2">
-                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${b.color}`}>{b.code}</span>
-                      <span className="text-stone-500 text-sm">{b.label}</span>
-                    </div>
-                  ))}
-                </div>
+            <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="flex flex-col gap-4">
+              {/* Sushi photo */}
+              <div className="overflow-hidden rounded-2xl aspect-video w-full">
+                <img src="/ravintola-sushi.jpg" alt="Sushi-tiski" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              </div>
+              {/* Warm food photo */}
+              <div className="overflow-hidden rounded-2xl aspect-video w-full">
+                <img src="/ravintola-lammint.jpg" alt="Lämpimät ruoat" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              </div>
+              {/* Allergen badges row */}
+              <div className="flex gap-2 flex-wrap">
+                {[
+                  { code: "G", label: "Gluteeniton", color: "bg-amber-100 text-amber-700 border-amber-200" },
+                  { code: "L", label: "Laktoositon", color: "bg-blue-100 text-blue-700 border-blue-200" },
+                  { code: "V", label: "Kasvis", color: "bg-green-100 text-green-700 border-green-200" },
+                ].map((b) => (
+                  <span key={b.code} className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border ${b.color}`}>
+                    <span className="font-bold">{b.code}</span> = {b.label}
+                  </span>
+                ))}
               </div>
             </motion.div>
           </div>
