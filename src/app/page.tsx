@@ -716,10 +716,10 @@ export default function Home() {
               <a href="tel:0449893215" className="text-red-600 hover:text-red-700 font-bold text-xl transition-colors">
                 044 989 3215
               </a>
-              <p className="text-stone-500 text-sm mt-2">Pöytävaraukset ja tiedustelut</p>
-              <a href="mailto:toyamasushi.wok@yahoo.com" className="block text-stone-600 hover:text-red-600 text-sm mt-3 transition-colors break-all">
+              <a href="mailto:toyamasushi.wok@yahoo.com" className="block text-red-600 hover:text-red-700 text-sm mt-3 transition-colors break-all">
                 toyamasushi.wok@yahoo.com
               </a>
+              <p className="text-stone-500 text-sm mt-2">Pöytävaraukset ja tiedustelut</p>
             </motion.div>
 
             {/* Hours summary */}
