@@ -452,14 +452,14 @@ export default function Home() {
                 </div>
                 <ul className="space-y-2">
                   {section.items.map((item) => (
-                    <li key={item.name} className="flex items-center justify-between gap-2">
-                      <span className="text-stone-600 text-sm">{item.name}</span>
-                      <div className="flex gap-1 shrink-0">
+                    <li key={item.name} className="flex items-center justify-between gap-3 py-0.5">
+                      <span className="text-stone-700 text-sm">{item.name}</span>
+                      <div className="flex gap-1.5 shrink-0">
                         {item.tags.map((tag) => (
-                          <span key={tag} className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${
-                            tag === "G" ? "bg-amber-100 text-amber-700 border-amber-200" :
-                            tag === "L" ? "bg-blue-100 text-blue-700 border-blue-200" :
-                            "bg-green-100 text-green-700 border-green-200"
+                          <span key={tag} className={`text-xs font-black w-7 h-7 flex items-center justify-center rounded-full border-2 ${
+                            tag === "G" ? "bg-amber-400 text-white border-amber-500" :
+                            tag === "L" ? "bg-blue-400 text-white border-blue-500" :
+                            "bg-green-500 text-white border-green-600"
                           }`}>{tag}</span>
                         ))}
                       </div>
