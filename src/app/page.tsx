@@ -718,11 +718,14 @@ export default function Home() {
               <div className="inline-flex items-center justify-center w-12 h-12 bg-red-100 text-red-600 rounded-full mb-4">
                 <Phone size={22} />
               </div>
-              <h3 className="font-bold text-stone-800 text-lg mb-3">Puhelin</h3>
+              <h3 className="font-bold text-stone-800 text-lg mb-3">Yhteystiedot</h3>
               <a href="tel:0449893215" className="text-red-600 hover:text-red-700 font-bold text-xl transition-colors">
                 044 989 3215
               </a>
               <p className="text-stone-500 text-sm mt-2">Pöytävaraukset ja tiedustelut</p>
+              <a href="mailto:toyamasushi.wok@yahoo.com" className="block text-stone-600 hover:text-red-600 text-sm mt-3 transition-colors break-all">
+                toyamasushi.wok@yahoo.com
+              </a>
             </motion.div>
 
             {/* Hours summary */}
@@ -798,9 +801,14 @@ export default function Home() {
             </div>
           </div>
           <p className="text-sm text-stone-600">© {new Date().getFullYear()} Toyama Sushi & Wok. Kaikki oikeudet pidätetään.</p>
-          <a href="tel:0449893215" className="flex items-center gap-2 text-stone-400 hover:text-red-400 transition-colors text-sm">
-            <Phone size={14} /> 044 989 3215
-          </a>
+          <div className="flex flex-col items-end gap-1">
+            <a href="tel:0449893215" className="flex items-center gap-2 text-stone-400 hover:text-red-400 transition-colors text-sm">
+              <Phone size={14} /> 044 989 3215
+            </a>
+            <a href="mailto:toyamasushi.wok@yahoo.com" className="text-stone-500 hover:text-red-400 transition-colors text-xs">
+              toyamasushi.wok@yahoo.com
+            </a>
+          </div>
         </div>
       </footer>
     </div>
