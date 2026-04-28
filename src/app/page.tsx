@@ -432,18 +432,7 @@ export default function Home() {
             <p className="text-red-500 text-sm font-semibold tracking-widest uppercase mb-2">Buffet</p>
             <h2 className="text-3xl font-bold text-stone-800">Mitä löydät buffetista</h2>
           </motion.div>
-          {/* Legend */}
-          <div className="flex flex-wrap gap-2 mb-6 justify-center">
-            {[
-              { code: "G", label: "Gluteeniton", color: "bg-amber-100 text-amber-700 border-amber-200" },
-              { code: "L", label: "Laktoositon", color: "bg-blue-100 text-blue-700 border-blue-200" },
-              { code: "V", label: "Kasvis", color: "bg-green-100 text-green-700 border-green-200" },
-            ].map((b) => (
-              <span key={b.code} className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full border ${b.color}`}>
-                <span className="font-bold">{b.code}</span> = {b.label}
-              </span>
-            ))}
-          </div>
+
 
           <div className="grid sm:grid-cols-2 gap-4">
             {menuItems.map((section, i) => (
