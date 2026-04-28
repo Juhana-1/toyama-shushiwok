@@ -38,10 +38,45 @@ const reviews = [
 ];
 
 const menuItems = [
-  { category: "Sushi", emoji: "🍣", items: ["Lohisushi", "Katkarapusushi", "California rolls", "Dragon rolls", "Nigiri-valikoima", "Maki-rullat"] },
-  { category: "Lämpimät ruoat", emoji: "🥘", items: ["Wok-kasvikset", "Teriyaki-kana", "Friteerattu kala", "Nuudelit", "Riisi", "Kevätrullat"] },
-  { category: "Lisäkkeet & Kastikkeet", emoji: "🥢", items: ["Soijakastike", "Wasabi", "Inkivääri", "Miso-keitto", "Salaatit"] },
-  { category: "Jälkiruoka", emoji: "🍡", items: ["Kakkuvalikoima", "Hedelmät"] },
+  {
+    category: "Sushi", emoji: "🍣",
+    items: [
+      { name: "Lohisushi", tags: ["G", "L"] },
+      { name: "Katkarapusushi", tags: ["G", "L"] },
+      { name: "California rolls", tags: ["G", "L"] },
+      { name: "Dragon rolls", tags: ["G", "L"] },
+      { name: "Nigiri-valikoima", tags: ["G", "L"] },
+      { name: "Maki-rullat", tags: ["L"] },
+    ],
+  },
+  {
+    category: "Lämpimät ruoat", emoji: "🥘",
+    items: [
+      { name: "Wok-kasvikset", tags: ["G", "L", "V"] },
+      { name: "Teriyaki-kana", tags: ["G", "L"] },
+      { name: "Friteerattu kala", tags: ["L"] },
+      { name: "Nuudelit", tags: ["V"] },
+      { name: "Riisi", tags: ["G", "L", "V"] },
+      { name: "Kevätrullat", tags: ["L"] },
+    ],
+  },
+  {
+    category: "Lisäkkeet & Kastikkeet", emoji: "🥢",
+    items: [
+      { name: "Soijakastike", tags: ["G", "L", "V"] },
+      { name: "Wasabi", tags: ["G", "L", "V"] },
+      { name: "Inkivääri", tags: ["G", "L", "V"] },
+      { name: "Miso-keitto", tags: ["V"] },
+      { name: "Salaatit", tags: ["G", "L", "V"] },
+    ],
+  },
+  {
+    category: "Jälkiruoka", emoji: "🍡",
+    items: [
+      { name: "Kakkuvalikoima", tags: ["V"] },
+      { name: "Hedelmät", tags: ["G", "L", "V"] },
+    ],
+  },
 ];
 
 const hours = [
@@ -379,6 +414,19 @@ export default function Home() {
             <p className="text-red-500 text-sm font-semibold tracking-widest uppercase mb-2">Buffet</p>
             <h2 className="text-3xl font-bold text-stone-800">Mitä löydät buffetista</h2>
           </motion.div>
+          {/* Legend */}
+          <div className="flex flex-wrap gap-2 mb-6 justify-center">
+            {[
+              { code: "G", label: "Gluteeniton", color: "bg-amber-100 text-amber-700 border-amber-200" },
+              { code: "L", label: "Laktoositon", color: "bg-blue-100 text-blue-700 border-blue-200" },
+              { code: "V", label: "Kasvis", color: "bg-green-100 text-green-700 border-green-200" },
+            ].map((b) => (
+              <span key={b.code} className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full border ${b.color}`}>
+                <span className="font-bold">{b.code}</span> = {b.label}
+              </span>
+            ))}
+          </div>
+
           <div className="grid sm:grid-cols-2 gap-4">
             {menuItems.map((section, i) => (
               <motion.div key={section.category} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
@@ -387,7 +435,22 @@ export default function Home() {
                   <span className="text-xl">{section.emoji}</span>
                   <h3 className="font-semibold text-stone-800">{section.category}</h3>
                 </div>
-                <p className="text-stone-500 text-sm">{section.items.join(" · ")}</p>
+                <ul className="space-y-2">
+                  {section.items.map((item) => (
+                    <li key={item.name} className="flex items-center justify-between gap-2">
+                      <span className="text-stone-600 text-sm">{item.name}</span>
+                      <div className="flex gap-1 shrink-0">
+                        {item.tags.map((tag) => (
+                          <span key={tag} className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${
+                            tag === "G" ? "bg-amber-100 text-amber-700 border-amber-200" :
+                            tag === "L" ? "bg-blue-100 text-blue-700 border-blue-200" :
+                            "bg-green-100 text-green-700 border-green-200"
+                          }`}>{tag}</span>
+                        ))}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </motion.div>
             ))}
           </div>
@@ -414,10 +477,6 @@ export default function Home() {
             </div>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="mt-5 flex items-center justify-center gap-2 text-stone-400 text-sm">
-            <Wheat size={14} className="text-amber-500" />
-            <span>Gluteenittomat vaihtoehdot merkitty selkeästi</span>
-          </motion.div>
         </div>
       </section>
 
