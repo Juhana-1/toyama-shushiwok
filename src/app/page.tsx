@@ -396,17 +396,24 @@ export default function Home() {
               <div className="overflow-hidden rounded-2xl aspect-video w-full">
                 <img src="/ravintola-lammint.jpg" alt="Lämpimät ruoat" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
               </div>
-              {/* Allergen badges row */}
-              <div className="flex gap-2 flex-wrap">
-                {[
-                  { code: "G", label: "Gluteeniton", color: "bg-amber-100 text-amber-700 border-amber-200" },
-                  { code: "L", label: "Laktoositon", color: "bg-blue-100 text-blue-700 border-blue-200" },
-                  { code: "V", label: "Kasvis", color: "bg-green-100 text-green-700 border-green-200" },
-                ].map((b) => (
-                  <span key={b.code} className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border ${b.color}`}>
-                    <span className="font-bold">{b.code}</span> = {b.label}
-                  </span>
-                ))}
+              {/* Allergen card */}
+              <div className="bg-stone-50 border border-stone-100 rounded-2xl p-5">
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="text-lg">🌾</span>
+                  <span className="font-semibold text-stone-800">Ruoat merkitty selkeästi</span>
+                </div>
+                <div className="flex flex-col gap-2">
+                  {[
+                    { code: "G", label: "Gluteeniton", color: "bg-amber-100 text-amber-700 border-amber-200" },
+                    { code: "L", label: "Laktoositon", color: "bg-blue-100 text-blue-700 border-blue-200" },
+                    { code: "V", label: "Kasvis", color: "bg-green-100 text-green-700 border-green-200" },
+                  ].map((b) => (
+                    <div key={b.code} className="flex items-center gap-3">
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded border w-7 text-center ${b.color}`}>{b.code}</span>
+                      <span className="text-stone-600 text-sm">{b.label}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </motion.div>
           </div>
