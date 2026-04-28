@@ -444,8 +444,7 @@ export default function Home() {
                 </div>
                 <ul className="space-y-2">
                   {section.items.map((item) => (
-                    <li key={item.name} className="text-stone-600 text-sm">
-                      {item.name}
+                    <li key={item.name} className="text-stone-600 text-sm">{item.name}</li>
                   ))}
                 </ul>
               </motion.div>
